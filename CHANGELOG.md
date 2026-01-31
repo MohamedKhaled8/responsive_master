@@ -1,3 +1,10 @@
+# Changelog
+
+## [2.0.1] - 2026-01-31
+- Fixed analysis warnings to improve pub points.
+- Improved code formatting.
+
+## [2.0.0] - 2026-01-31
 ### 🚀 MAJOR REBRANDING: Responsive Screen Master
 **Screen Go is now Responsive Screen Master!**
 This release marks a complete evolution of the package with a new name, better architecture, and enhanced features.

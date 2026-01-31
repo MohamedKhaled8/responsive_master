@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 library responsive_master;
 
 import 'package:flutter/foundation.dart';
