@@ -1,4 +1,4 @@
-import 'package:responsive_master/extensions/responsive_nums.dart';
+import 'package:responsive_screen_master/extensions/responsive_nums.dart';
 
 import 'responsive_screens.dart';
 import 'package:flutter/material.dart';

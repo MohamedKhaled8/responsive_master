@@ -1,13 +1,13 @@
-# 📱 Responsive Master
+# 📱 Responsive Screen Master
 
 <div align="center">
 
-![Responsive Master Banner](https://raw.githubusercontent.com/MohamedKhaled8/responsive_master/master/assets/responsive_master_banner.png)
+![Responsive Screen Master Banner](https://raw.githubusercontent.com/MohamedKhaled8/responsive_master/master/assets/responsive_master_banner.png)
 
 **The Ultimate Flutter Responsiveness Solution**
 *Formerly known as ScreenGo*
 
-[![Pub Version](https://img.shields.io/pub/v/responsive_master)](https://pub.dev/packages/responsive_master)
+[![Pub Version](https://img.shields.io/pub/v/responsive_screen_master)](https://pub.dev/packages/responsive_screen_master)
 [![Platform](https://img.shields.io/badge/platform-flutter-blue)](https://flutter.io)
 [![License](https://img.shields.io/badge/license-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 
@@ -17,15 +17,15 @@
 
 </div>
 
-## 🔥 Why Responsive Master?
+## 🔥 Why Responsive Screen Master?
 
-**Responsive Master** is not just another screen adaptation package. It is a **complete responsive architecture** designed to solving the common pain points found in other packages like `flutter_screenutil` and `responsive_framework`.
+**Responsive Screen Master** is not just another screen adaptation package. It is a **complete responsive architecture** designed to solving the common pain points found in other packages like `flutter_screenutil` and `responsive_framework`.
 
 We focus on **Performance**, **Flexibility**, and **Developer Experience**.
 
 ### ⚔️ The Ultimate Comparison
 
-| Feature | 🏆 Responsive Master | flutter_screenutil | responsive_framework | sizer |
+| Feature | 🏆 Responsive Screen Master | flutter_screenutil | responsive_framework | sizer |
 | :--- | :---: | :---: | :---: | :---: |
 | **Setup Simplicity** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐⭐ |
 | **Performance (Cache)** | 🚀 **Smart Caching** | ⚠️ Re-calculates | ⚠️ Heavy Wrappers | 🚀 Fast |
@@ -57,7 +57,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  responsive_master: ^2.0.0
+  responsive_screen_master: ^2.0.0
 ```
 
 ---
@@ -69,7 +69,7 @@ dependencies:
 Wrap your `MaterialApp` with `ResponsiveMaster` and pass your configuration directly.
 
 ```dart
-import 'package:responsive_master/responsive_master_all.dart';
+import 'package:responsive_screen_master/responsive_screen_master.dart';
 
 class MyApp extends StatelessWidget {
   @override

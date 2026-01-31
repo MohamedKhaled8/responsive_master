@@ -1,16 +1,12 @@
-# Changelog
-
-## [2.0.0] - 2026-01-31
-
-### 🚀 MAJOR REBRANDING: Responsive Master
-**Screen Go is now Responsive Master!**
+### 🚀 MAJOR REBRANDING: Responsive Screen Master
+**Screen Go is now Responsive Screen Master!**
 This release marks a complete evolution of the package with a new name, better architecture, and enhanced features.
 
 > **⚠️ BREAKING CHANGE:**
-> - Package renamed from `screen_go` to `responsive_master`.
-> - Main class renamed from `ScreenGo` to `ResponsiveMaster`.
+> - Package renamed from `screen_go` to `responsive_screen_master`.
+> - Main class renamed from `ScreenGo` to `ResponsiveMaster` (class name remains same).
 > - Config class renamed from `ScreenGoConfig` to `ResponsiveMasterConfig`.
-> - All imports must be updated to `package:responsive_master/...`.
+> - All imports must be updated to `package:responsive_screen_master/...`.
 
 ### ✨ New Features
 

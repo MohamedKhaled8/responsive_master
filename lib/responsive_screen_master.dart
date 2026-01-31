@@ -1,5 +1,5 @@
 // Main library export
-library responsive_master;
+library responsive_screen_master;
 
 // Core
 export 'responsive_master.dart';

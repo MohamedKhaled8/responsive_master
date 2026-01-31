@@ -1,7 +1,7 @@
 import 'pro_customize_responsive.dart';
 import 'package:flutter/material.dart';
-import 'package:responsive_master/extensions/responsive_nums.dart';
-import 'package:responsive_master/responsive_screen.dart';
+import 'package:responsive_screen_master/extensions/responsive_nums.dart';
+import 'package:responsive_screen_master/responsive_screen.dart';
 
 class ExampleResponsiveScreens extends StatelessWidget {
   const ExampleResponsiveScreens({super.key});

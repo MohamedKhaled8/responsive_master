@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:responsive_master/responsive_master_all.dart';
+import 'package:responsive_screen_master/responsive_screen_master.dart';
 
 class ProCustomizeResponsive extends StatelessWidget {
   const ProCustomizeResponsive({super.key});
