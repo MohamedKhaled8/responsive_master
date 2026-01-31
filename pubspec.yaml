@@ -1,7 +1,7 @@
 name: responsive_master
 description: A flutter plugin for Easily make Flutter apps responsive. Automatically adapt UI to different screen sizes. Responsiveness made simple.
-version: 1.1.7
-homepage: https://github.com/mohamedegy107/screen_go.git
+version: 2.0.0
+homepage: https://github.com/MohamedKhaled8/responsive_master
 
 environment:
   sdk: '>=3.1.5 <4.0.0'
@@ -9,7 +9,7 @@ environment:
 
 dependencies:
   flutter:
-    sdk: flutter
+    sdk: flutter  
 
 dev_dependencies:
   flutter_test:

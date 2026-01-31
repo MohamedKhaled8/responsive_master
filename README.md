@@ -1,247 +1,187 @@
-# Screen Go [![pub package](https://img.shields.io/pub/v/screen_go.svg)](https://pub.dartlang.org/packages/screen_go) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mohamedegy107_screen_go&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=mohamedegy107_screen_go)
+# 📱 Responsive Master
 
-<p align="center" >
-  <strong>Screen Go is helps you to create responsive UI easily.</strong>
-  <br />
-  <br />
-<a href="https://www.buymeacoffee.com/mohamedelsafty" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 30px !important;width: 117px !important;" ></a>
-</p>
+<div align="center">
 
-<br />
+![Responsive Master Banner](https://raw.githubusercontent.com/MohamedKhaled8/responsive_master/master/assets/responsive_master_banner.png)
 
-Screen Go helps implement a responsive layout by providing helper widgets and extensions.
+**The Ultimate Flutter Responsiveness Solution**
+*Formerly known as ScreenGo*
 
-![Responsive Image](https://github.com/mohamedegy107/screen_go/blob/main/example/images/responsive.jpg)
+[![Pub Version](https://img.shields.io/pub/v/responsive_master)](https://pub.dev/packages/responsive_master)
+[![Platform](https://img.shields.io/badge/platform-flutter-blue)](https://flutter.io)
+[![License](https://img.shields.io/badge/license-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 
-# Content
+---
 
-- [Installation](#installation)
-- [Usage](#usage)
-- [Parameters](#parameters)
-- [Take Note](#take-note)
+### 🌐 [اقرأ الوثائق باللغة العربية (Read in Arabic)](README_AR.md)
 
-# Installation ⬇️
-Add `screen_go` to pubspec.yaml
+</div>
+
+## 🔥 Why Responsive Master?
+
+**Responsive Master** is not just another screen adaptation package. It is a **complete responsive architecture** designed to solving the common pain points found in other packages like `flutter_screenutil` and `responsive_framework`.
+
+We focus on **Performance**, **Flexibility**, and **Developer Experience**.
+
+### ⚔️ The Ultimate Comparison
+
+| Feature | 🏆 Responsive Master | flutter_screenutil | responsive_framework | sizer |
+| :--- | :---: | :---: | :---: | :---: |
+| **Setup Simplicity** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Performance (Cache)** | 🚀 **Smart Caching** | ⚠️ Re-calculates | ⚠️ Heavy Wrappers | 🚀 Fast |
+| **Desktop/Web Support** | ✅ **Full + Grid System** | ❌ Weak | ✅ Yes | ❌ Weak |
+| **Breakpoints** | ✅ **Fully Customizable** | ❌ Fixed | ✅ Yes | ❌ Fixed |
+| **Safe Area Support** | ✅ **Built-in (`.hSafe`)** | ❌ Manual | ❌ Manual | ❌ No |
+| **Accessibility (Text)** | ✅ **Smart Scale (`.spScaled`)** | ❌ Breaks UI | ❌ System only | ❌ Basic |
+| **Dev Tools** | ✅ **Live Debug Overlay** | ❌ No | ✅ Visualizer | ❌ No |
+
+---
+
+## 🚀 Key Features
+
+*   **⚡ Smart Caching System**: Calculations are cached for maximum performance (120FPS ready).
+*   **🎯 Precise Breakdown**: Custom breakpoints for Mobile, Tablet, and Desktop.
+*   **📐 Flexible Units**:
+    *   `.w` / `.h` : Percentage of screen size.
+    *   `.sw` / `.sh` : Scale based on Figma design.
+    *   `.wSafe` / `.hSafe` : Safe area aware dimensions (Notch/Dynamic Island supported).
+*   **📝 Font Scaling Control**: `.spScaled` respects user accessibility settings without breaking your layout.
+*   **📱 Platform Adaptation**: Easily define values for Android vs iOS vs Web.
+*   **🛠️ Debug Overlay**: Visualize device data in real-time on your device.
+
+---
+
+## 📦 Installation
+
+Add this to your `pubspec.yaml`:
+
 ```yaml
 dependencies:
-  screen_go:
+  responsive_master: ^2.0.0
 ```
 
-# Usage 💻
+---
 
-## Import the Package
-```dart
-import 'package:screen_go/screen_go.dart';
-```
+## 🛠️ Usage
 
-## Wrap MaterialApp with ScreenGo widget
+### 1. Initialization (Clean & Simple)
+
+Wrap your `MaterialApp` with `ResponsiveMaster` and pass your configuration directly.
+
 ```dart
-ScreenGo(
-  materialApp: true,
-  builder: (context, deviceInfo) {
-    return MaterialApp(
-      home: HomePage(),
+import 'package:responsive_master/responsive_master_all.dart';
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ResponsiveMaster(
+      // Global Configuration
+      config: const ResponsiveMasterConfig(
+        designWidth: 375,   // Figma Design Width
+        designHeight: 812,  // Figma Design Height
+        mobileBreakpoint: 600,
+        tabletBreakpoint: 1100,
+        enableCaching: true,
+      ),
+      builder: (context, deviceInfo) {
+        return MaterialApp(
+          title: 'My App',
+          home: HomeScreen(),
+        );
+      },
     );
-  },
+  }
+}
+```
+
+### 2. Core Concepts
+
+#### 📏 Sizing
+```dart
+// 50% of Screen Width
+Container(width: 50.w);
+
+// 200px scaled from Figma Design
+Container(width: 200.sw);
+
+// 100% of Height minus Safe Area (Notch)
+Container(height: 100.hSafe);
+```
+
+#### ✍️ Typography (The Right Way)
+```dart
+Text(
+  "Hello World",
+  style: TextStyle(
+    fontSize: 16.spScaled, // Respects accessibility settings safely
+  ),
 );
 ```
 
-## Widget Size 🕓
+#### 📱 Device Adaptation (Logic)
+Change values based on screen type (Mobile / Tablet / Desktop):
+
 ```dart
 Container(
-  width: 20.w,    // This will take 20% of the screen's width
-  height: 30.5.h     // This will take 30.5% of the screen's height
+  // Mobile: 100px, Tablet: 200px, Desktop: 300px
+  width: stv(context: context, mobile: 100, tablet: 200, desktop: 300),
+  
+  // Mobile: Red, Tablet: Blue
+  color: stv(context: context, mobile: Colors.red, tablet: Colors.blue),
+);
+```
+
+#### 📦 Responsive Layouts
+Use `ResponsiveGrid` to automatically arrange items:
+
+```dart
+ResponsiveGrid(
+  mobileColumns: 2,   // 2 Columns on Mobile
+  desktopColumns: 4,  // 4 Columns on Desktop
+  spacing: 16,
+  children: products.map((p) => ProductCard(p)).toList(),
 )
 ```
 
-## Font size 🆎
+#### 🐞 Debugging
+Enable the Debug Overlay in config to see what's happening:
+
 ```dart
-Text(
-  'Screen Go', 
-  style: TextStyle(fontSize: 15.sp), 
+config: const ResponsiveMasterConfig(
+  debugMode: true, // Shows an overlay with screen info
 )
 ```
 
-## Padding ⏹
+---
+
+## 🧩 Advanced Usage
+
+### Orientation Handling
 ```dart
-    Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 3.w),
-      child: Container(),
-    );
-```
-
-## Icon size 💡
-```dart
-    Icon(
-     Icons.home,size: 12.sp,
-    );
-```
-
-## Orientation 🔄
-
-If you want to support both portrait and landscape orientations use otv method or extension to set value for each orientation type.
-
-```dart
-otv(
-    context: context,
-    portrait: Container(   // Widget for Portrait
-      width: 100.w,
-      height: 20.5.h,
-   ), 
-    landscape: Container(   // Widget for Landscape
-      width: 100.w,
-      height: 12.5.h,
-   ),
-)
-Or Return any type of Data
-otv(
-    context: context,
-    portrait: [Any Data Type], 
-    landscape: [Any Data Type],
-)
-Or access this method as an extension
-child: Widget.otv(
-    context: context,
-    portrait: Container(   // Widget for Portrait
-      width: 100.w,
-      height: 20.5.h,
-   ), 
-    landscape: Container(   // Widget for Landscape
-      width: 100.w,
-      height: 12.5.h,
-   ),
-)
-```
-
-## ScreenType 📱
-
-If you want get screen type use the ``DeviceData.screenType`` method or use stv method or extension to set value for each screen type.
-
-```dart
-stv(
-    context: context,
-    mobile: Container(   // Widget for Mobile
-      width: 100.w,
-      height: 20.5.h,
-   ), 
-    tablet: Container(   // Widget for Tablet
-      width: 100.w,
-      height: 12.5.h,
-   ),
-    desktop: Container(   // Widget for Desktop
-      width: 100.w,
-      height: 12.5.h,
-   ),
-)
-Or Return any type of Data
-stv(
-    context: context,
-    mobile: [Any Data Type], // Widget for Mobile
-    tablet: [Any Data Type], // Widget for Tablet
-    desktop: [Any Data Type], // Widget for Desktop
-)
-Or access this method as an extension
-child: Widget.stv(
-    context: context,
-    mobile: Container(   // Widget for Mobile
-      width: 100.w,
-      height: 20.5.h,
-   ), 
-    tablet: Container(   // Widget for Tablet
-      width: 100.w,
-      height: 12.5.h,
-   ),
-    desktop: Container(   // Widget for Desktop
-      width: 100.w,
-      height: 12.5.h,
-   ),
-)
-```
-
-## ResponsiveScreen Widget 📱📟💻🖥️
-
-If you want get screen type use the ``DeviceData.screenType`` method or use ResponsiveScreen widget to set widget for each screen type.
-
-```dart
-import 'package:screen_go/responsive_screen.dart';
-
-ResponsiveScreen(
-      mobile:  Container(
-        child: Text('For Mobile Screen'),
-      ),
-      tablet:  Container(
-        child: Text('For Tablet Screen'),
-      ),
-      desktop:  Container(
-        child: Text('For Desktop Screen'),
-      ),
-)
-```
-
-## Advanced responsive to your widgets  
-
-You can make customize responsive to your widgets as you like just warp your widget in ScreenGo widget to get all device and screen info  
-
-```dart
-Scaffold(
-  body: ScreenGo( 
-  builder: (context, deviceInfo) {
-    return Contanier(
-        hieght: deviceInfo.screenHeight; // get screen height and set container height 
-        width: deviceInfo.screenWidth; // get screen width and set container width
-        child: SizedBox(
-               hieght: deviceInfo.parentHeight / 2; // get the height of the container and make the sizedbox take half the height of the container
-               width: deviceInfo.parentWidth / 2; // get the width of the container and make the sizedbox take half the width of the container
-        ),
-      ),
-    },
+Container(
+  height: otv(
+    context: context, 
+    portrait: 300.h, 
+    landscape: 100.h // Reduce height in landscape
   ),
-)
-
-// you can also get more of deviceInfo parameter like:
-  // deviceInfo.deviceType;   // to get device type
-  // deviceInfo.orientation;  // to get device orientation
-  // deviceInfo.screenHeight; // to get screen height
-  // deviceInfo.screenWidth;  // to get screen width
-  // deviceInfo.screenType;   // to get screen type [mobile - tablet - desktop]
-  // deviceInfo.parentHeight; // to get parent widget height
-  // deviceInfo.parentWidth;  // to get parent widget width
+);
 ```
 
-# Parameters ⚙️
-
-## Extensions
-* `.h` - Calculated percentage of the device's height (40.h -> 40% of device's height)
-* `.w` - Calculated percentage of the device's width (40.w -> 40% of device's width)
-* `.sp` - Calculated sp based on the device's pixel density and aspect ratio
-* `.dp` - Calculated dp based on the device's pixel density
-
-<br />
-
-* `DeviceData.boxConstraints` - BoxConstraints of the device
-* `DeviceData.orientation` - Screen Orientation of the device (portrait or landscape)
-* `DeviceData.screenType` - Screen type of the device (mobile or tablet or desktop)
-* `DeviceData.aspectRatio` - Aspect ratio of the device
-* `DeviceData.pixelRatio` - Pixel density ratio of the device
-
-<br />
-
-* `.cm` - The respective value in value in centimeters
-* `.mm` - The respective value in value in millimeters
-* `.Q` - The respective value in quarter-millimeters
-* `.inches` - The respective value in inches
-* `.pc` - The respective value in picas (1/6th of 1 inch)
-* `.pt` - The respective value in points (1/72th of 1 inch)
-* `.px` - The respective value in pixels
-
-
-# Take Note 📝
-
-You need to import `screen_go` package in order to access `number.h`, `number.w`, `number.dp`, and `number.sp`
-
-**Auto import in VSCode and Android Studio doesn't work for dart extension methods.** Typing `10.h` would not bring up auto import suggestion for this package
-
-One workaround is to type `DeviceData` so that the auto import suggestion would show up:
+### Platform Specifics
 ```dart
-import 'package:screen_go/screen_go.dart';
+Icon(
+  // Use iOS icon on Apple devices, Material on others
+  platformValue(
+    mobile: Icons.arrow_back, // Android default
+    ios: Icons.arrow_back_ios,
+  ),
+);
 ```
+
+---
+
+## ❤️ Keep it Open Source
+If you find this package useful, please give it a **Like** on pub.dev and a **Star** on GitHub!
+
+**Maintained by:** Mohamed Khaled
+**License:** MIT
